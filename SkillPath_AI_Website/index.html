@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillPath AI | Personalized Learning</title>
+<style>
+:root{--purple:#5b4bce;--blue:#3478f6;--ink:#20233b;--muted:#737991;--bg:#f5f6fc;--line:#e7e9f4}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{height:72px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;z-index:2}
+.logo{font-weight:800;font-size:22px;color:var(--purple)}.logo span{color:var(--blue)}
+nav{display:flex;gap:24px}nav a{color:#555c78;text-decoration:none;font-weight:600;font-size:14px;cursor:pointer}
+nav a:hover{color:var(--purple)}.btn{border:0;border-radius:12px;padding:12px 18px;background:linear-gradient(120deg,var(--purple),var(--blue));color:white;font-weight:700;cursor:pointer}
+main{max-width:1180px;margin:34px auto;padding:0 22px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;padding:34px 0 45px}
+.eyebrow{color:var(--purple);font-weight:800;letter-spacing:1.5px;font-size:12px}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.08;margin:14px 0}.hero h1 span{color:var(--purple)}.hero p{font-size:18px;line-height:1.65;color:var(--muted);max-width:620px}
+.hero-art{background:linear-gradient(145deg,#e7e4ff,#dcecff);border-radius:28px;padding:26px;min-height:300px;display:flex;align-items:center;justify-content:center}
+.art-card{background:white;border-radius:20px;padding:22px;width:100%;box-shadow:0 18px 45px #3c48a51a}.art-card h3{margin:0 0 16px}.mini-row{display:flex;justify-content:space-between;margin:12px 0;font-size:14px}.bar{height:9px;background:#edf0fa;border-radius:9px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--blue));border-radius:9px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:10px 0 32px}.stat,.panel,.feature{background:white;border:1px solid var(--line);border-radius:18px;padding:22px}.stat strong{font-size:28px;color:var(--purple);display:block}.stat small{color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:34px 0 18px}.section-head h2{margin:0;font-size:25px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature h3{margin:12px 0 8px}.feature p{color:var(--muted);line-height:1.5;font-size:14px}.icon{font-size:28px}
+.page{display:none}.page.active{display:block}.dashboard-top{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.dashboard-top h1{margin:0}.panel h3{margin-top:0}.course{padding:14px 0;border-bottom:1px solid var(--line)}.course:last-child{border:0}.course strong{display:block;margin-bottom:8px}.course small{color:var(--muted)}
+.quiz-question{padding:18px 0;border-bottom:1px solid var(--line)}.quiz-question label{display:block;margin:10px 0;color:#505772;cursor:pointer}.result{background:#eeebff;border-radius:14px;padding:18px;margin-top:18px;display:none}
+footer{text-align:center;color:var(--muted);padding:35px 15px;font-size:13px}
+@media(max-width:760px){nav{gap:10px}nav a{font-size:12px}.hero{grid-template-columns:1fr}.grid,.stats{grid-template-columns:1fr}.hero-art{min-height:240px}}
+</style>
+</head>
+<body>
+<header><div class="logo">SkillPath<span> AI</span></div><nav><a data-page="home">Home</a><a data-page="dashboard">Dashboard</a><a data-page="assessment">Assessment</a><a data-page="path">Learning Path</a></nav><button class="btn" onclick="showPage('dashboard')">Get started</button></header>
+<main>
+<section id="home" class="page active">
+<div class="hero"><div><div class="eyebrow">PERSONALIZED LEARNING, POWERED BY AI</div><h1>Build skills.<br><span>Shape your future.</span></h1><p>Discover what you know, find the skills you need, and follow a learning path designed around your goals.</p><button class="btn" onclick="showPage('assessment')">Take skill assessment →</button></div>
+<div class="hero-art"><div class="art-card"><h3>Your learning snapshot</h3><div class="mini-row"><span>Python fundamentals</span><b>78%</b></div><div class="bar"><i style="width:78%"></i></div><div class="mini-row"><span>Data analysis</span><b>54%</b></div><div class="bar"><i style="width:54%"></i></div><div class="mini-row"><span>Machine learning</span><b>32%</b></div><div class="bar"><i style="width:32%"></i></div></div></div></div>
+<div class="stats"><div class="stat"><strong>01</strong><small>Assess your skills</small></div><div class="stat"><strong>02</strong><small>Find your skill gaps</small></div><div class="stat"><strong>03</strong><small>Learn with a plan</small></div></div>
+<div class="section-head"><h2>Everything you need to grow</h2></div><div class="grid">
+<div class="feature"><div class="icon">🎯</div><h3>Skill-gap analysis</h3><p>Understand your strengths and discover which skills to improve next.</p></div>
+<div class="feature"><div class="icon">🧭</div><h3>Personal learning path</h3><p>Get a clear sequence of topics, practice, and learning resources.</p></div>
+<div class="feature"><div class="icon">📈</div><h3>Progress tracking</h3><p>See your learning progress and keep your career goals in focus.</p></div></div>
+</section>
+<section id="dashboard" class="page">
+<div class="dashboard-top"><div><div class="eyebrow">STUDENT OVERVIEW</div><h1>Welcome back, learner!</h1><p style="color:var(--muted)">Here’s your progress at a glance.</p></div><button class="btn" onclick="showPage('assessment')">Continue assessment</button></div>
+<div class="stats"><div class="stat"><strong id="overall">58%</strong><small>Overall skill score</small></div><div class="stat"><strong>4</strong><small>Topics completed</small></div><div class="stat"><strong>3</strong><small>Recommended next</small></div></div>
+<div class="grid"><div class="panel"><h3>Skill overview</h3><div class="mini-row"><span>Python</span><b>78%</b></div><div class="bar"><i style="width:78%"></i></div><div class="mini-row"><span>Data analysis</span><b>54%</b></div><div class="bar"><i style="width:54%"></i></div><div class="mini-row"><span>Machine learning</span><b>32%</b></div><div class="bar"><i style="width:32%"></i></div></div>
+<div class="panel"><h3>Recommended next steps</h3><div class="course"><strong>1. Pandas data manipulation</strong><small>Practice · 30 minutes</small></div><div class="course"><strong>2. Statistics foundations</strong><small>Learning module · 45 minutes</small></div><div class="course"><strong>3. Intro to model evaluation</strong><small>Practice · 25 minutes</small></div></div><div class="panel"><h3>Career direction</h3><p>Based on your sample interests, explore:</p><p><b>Data Analyst</b><br><small>Build data cleaning, visualization, and statistics skills.</small></p><p><b>Machine Learning Engineer</b><br><small>Strengthen Python, mathematics, and model-building skills.</small></p></div></div>
+</section>
+<section id="assessment" class="page"><div class="eyebrow">QUICK START</div><h1>Skill assessment</h1><p style="color:var(--muted)">Answer these sample questions to see a demo result. This is a prototype, not a validated assessment.</p>
+<form id="quiz" class="panel"><div class="quiz-question"><b>1. Which Python structure stores key-value pairs?</b><label><input type="radio" name="q1" value="1"> Dictionary</label><label><input type="radio" name="q1" value="0"> List</label></div>
+<div class="quiz-question"><b>2. What does the median represent?</b><label><input type="radio" name="q2" value="1"> The middle value in ordered data</label><label><input type="radio" name="q2" value="0"> The most frequent value</label></div>
+<div class="quiz-question"><b>3. What is a model's test set used for?</b><label><input type="radio" name="q3" value="1"> Evaluating performance on unseen data</label><label><input type="radio" name="q3" value="0"> Training the model repeatedly</label></div><button class="btn" type="submit">View my result</button><div class="result" id="result"></div></form>
+</section>
+<section id="path" class="page"><div class="eyebrow">YOUR NEXT STEPS</div><h1>Personalized learning path</h1><p style="color:var(--muted)">A sample pathway for a student exploring data and AI careers.</p><div class="panel"><div class="course"><strong>✓ Python fundamentals</strong><small>Completed · Build a strong coding base</small></div><div class="course"><strong>→ Data analysis with Pandas</strong><small>Next · Work with real datasets</small></div><div class="course"><strong>Statistics & probability</strong><small>Recommended · Understand data patterns</small></div><div class="course"><strong>Machine learning basics</strong><small>Upcoming · Train and evaluate simple models</small></div><div class="course"><strong>Portfolio project</strong><small>Goal · Demonstrate your skills</small></div></div></section>
+</main><footer>SkillPath AI · Personalized Learning & Career Guidance System · Demo prototype</footer>
+<script>
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-page]').forEach(a=>a.addEventListener('click',()=>showPage(a.dataset.page)));
+document.getElementById('quiz').addEventListener('submit',e=>{e.preventDefault();let score=0;for(let i=1;i<=3;i++){let a=document.querySelector('input[name=q'+i+']:checked');if(!a){alert('Please answer all three questions.');return}score+=Number(a.value)}let pct=Math.round(score/3*100);let r=document.getElementById('result');r.style.display='block';r.innerHTML='<b>Your demo score: '+pct+'%</b><br>'+(pct===100?'Great foundation! Explore the next learning module.':'Use your result to focus on the topics you missed, then try again.');document.getElementById('overall').textContent=pct+'%';});
+</script></body></html>
